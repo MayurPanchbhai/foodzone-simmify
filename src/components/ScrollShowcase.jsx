@@ -12,9 +12,10 @@ gsap.registerPlugin(ScrollTrigger);
 function ShowcaseFallback({ activeItem }) {
   return (
     <div className="w-full h-full flex items-center justify-center p-8">
-      <div className="max-w-sm w-full rounded-3xl overflow-hidden border border-amber-500/30 bg-[#1a110c] shadow-2xl">
+      <div className="max-w-sm w-full rounded-3xl overflow-hidden border border-[#E5D9C8] bg-[#FDFBF7] shadow-xl">
         <img
           src={activeItem.image}
+          crossOrigin="anonymous"
           onError={(e) => {
             e.currentTarget.src = getFallbackImageDataUri(activeItem);
           }}
@@ -22,9 +23,11 @@ function ShowcaseFallback({ activeItem }) {
           className="w-full h-72 object-cover"
         />
         <div className="p-5">
-          <p className="text-xs uppercase tracking-widest text-amber-400">{activeItem.category}</p>
-          <h3 className="font-display text-3xl text-[#f7efe6] mt-1">{activeItem.name}</h3>
-          <p className="text-amber-400 font-bold text-lg mt-2">₹{activeItem.price}</p>
+          <p className="text-xs uppercase tracking-widest text-[#5A6B47] font-semibold">
+            {activeItem.category}
+          </p>
+          <h3 className="font-display text-3xl text-[#1E1814] mt-1">{activeItem.name}</h3>
+          <p className="text-[#C45B38] font-bold text-lg mt-2">₹{activeItem.price}</p>
         </div>
       </div>
     </div>
@@ -51,7 +54,6 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Master scroll progress across the 6 food chapters driving Three.js carousel & shader velocity
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: 'top center',
@@ -68,16 +70,15 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
         },
       });
 
-      // Individual chapter card reveal animations
       chapterRefs.current.forEach((el) => {
         if (!el) return;
         gsap.fromTo(
           el,
-          { opacity: 0.45, y: 24 },
+          { opacity: 0.6, y: 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
+            duration: 0.55,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: el,
@@ -105,22 +106,22 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
     <section
       id="showcase"
       ref={sectionRef}
-      className="relative py-24 border-t border-amber-500/10 bg-gradient-to-b from-[#0d0907] via-[#130c09] to-[#0d0907]"
+      className="relative py-24 border-t border-[#E5D9C8] bg-[#F3ECE2]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="max-w-2xl mb-14">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-amber-400 font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#5A6B47] font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Scroll-Driven 3D Culinary Stage</span>
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl text-[#fdf7f0] leading-tight">
+          <h2 className="font-display text-4xl sm:text-5xl text-[#1E1814] leading-tight">
             Six Iconic Cravings in{' '}
-            <span className="italic text-amber-400">Interactive 3D</span>
+            <span className="italic text-[#C45B38]">Interactive 3D</span>
           </h2>
-          <p className="text-[#b8a596] mt-3 text-base">
-            Scroll through each signature dish below—watch the 3D shader cards &amp; sculpted vessels
-            rotate, float, and shimmer in real time.
+          <p className="text-[#57493F] mt-3 text-base">
+            Scroll through each signature dish below—watch the realistic photography cards smoothly
+            glide, tilt, and transition as you explore the kitchen.
           </p>
         </div>
 
@@ -138,40 +139,40 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
                   onClick={() => handleJump(idx)}
                   className={`group rounded-3xl p-6 sm:p-7 border transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#231610] to-[#160e0a] border-amber-500/50 shadow-2xl shadow-amber-950/30'
-                      : 'bg-[#140d0a]/65 border-amber-500/10 hover:border-amber-500/30'
+                      ? 'bg-[#FDFBF7] border-[#C45B38]/60 shadow-[0_18px_40px_-16px_rgba(45,32,22,0.16)]'
+                      : 'bg-[#FAF6F0]/80 border-[#E5D9C8] hover:border-[#C9B9A6]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="text-[11px] uppercase tracking-[0.2em] font-semibold px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                    <span className="text-[11px] uppercase tracking-[0.2em] font-semibold px-3 py-1 rounded-full bg-[#EEF2E6] text-[#3F4D30] border border-[#5A6B47]/20">
                       0{idx + 1} · {item.category}
                     </span>
-                    <span className="text-lg font-extrabold text-amber-400">₹{item.price}</span>
+                    <span className="text-lg font-extrabold text-[#C45B38]">₹{item.price}</span>
                   </div>
 
-                  <h3 className="font-display text-3xl text-[#fdf7f0] group-hover:text-amber-300 transition-colors">
+                  <h3 className="font-display text-3xl text-[#1E1814] group-hover:text-[#C45B38] transition-colors">
                     {item.name}
                   </h3>
-                  <p className="text-sm text-[#c7b5a6] mt-2 leading-relaxed">{item.description}</p>
+                  <p className="text-sm text-[#57493F] mt-2 leading-relaxed">{item.description}</p>
 
                   <div className="flex flex-wrap gap-2 mt-4">
                     {item.notes.map((note) => (
                       <span
                         key={note}
-                        className="text-[11px] px-2.5 py-1 rounded-full bg-[#0d0907]/70 text-[#d8c7b8] border border-amber-500/15"
+                        className="text-[11px] px-2.5 py-1 rounded-full bg-[#F3ECE2] text-[#4A3D34] border border-[#E5D9C8]"
                       >
                         {note}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-amber-500/10 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-4 text-xs text-[#9e8a7b]">
+                  <div className="mt-5 pt-4 border-t border-[#E5D9C8] flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 text-xs text-[#6E5D52]">
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-amber-400" /> {item.prepTime}
+                        <Clock className="w-3.5 h-3.5 text-[#5A6B47]" /> {item.prepTime}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Flame className="w-3.5 h-3.5 text-orange-400" /> {item.calories}
+                        <Flame className="w-3.5 h-3.5 text-[#C45B38]" /> {item.calories}
                       </span>
                     </div>
 
@@ -181,7 +182,7 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
                         e.stopPropagation();
                         onAddToCart(item);
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-[#150c07] text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C45B38] hover:bg-[#AF4D2D] text-[#FAF6F0] text-xs font-bold transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add · ₹{item.price}</span>
@@ -192,21 +193,11 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
             })}
           </div>
 
-          {/* Right sticky 3D Three.js stage */}
+          {/* Right sticky 3D realistic photo stage */}
           <div className="lg:col-span-7 lg:sticky lg:top-24">
-            <div className="relative h-[430px] sm:h-[520px] lg:h-[600px] rounded-3xl border border-amber-500/20 bg-gradient-to-br from-[#1b120d]/90 via-[#120b08] to-[#0d0907] overflow-hidden shadow-2xl shadow-black/70">
-              {/* Subtle glowing background tint matching active item */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-colors duration-500 opacity-30"
-                style={{
-                  background: `radial-gradient(circle at 55% 45%, ${activeItem.accent}44, transparent 65%)`,
-                }}
-              />
-
+            <div className="relative h-[430px] sm:h-[520px] lg:h-[600px] rounded-3xl border border-[#DFD2C0] bg-gradient-to-b from-[#FAF6F0] to-[#EDE3D5] overflow-hidden shadow-[0_24px_60px_-22px_rgba(45,32,22,0.18)]">
               <WebGLErrorBoundary fallback={<ShowcaseFallback activeItem={activeItem} />}>
                 <ShowcaseCanvas
-                  activeIndex={activeIndex}
                   progressRef={progressRef}
                   scrollVelocityRef={scrollVelocityRef}
                   onSelectDish={(dish) => onAddToCart(dish)}
@@ -215,17 +206,17 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
 
               {/* Floating HUD overlay inside 3D viewport */}
               <div className="pointer-events-none absolute top-5 left-5 right-5 flex items-center justify-between gap-4">
-                <div className="px-3.5 py-1.5 rounded-full bg-[#0d0907]/80 backdrop-blur-md border border-amber-500/20 text-xs text-amber-200">
-                  {activeItem.badge} · <strong className="text-amber-400">{activeItem.shortName}</strong>
+                <div className="px-3.5 py-1.5 rounded-full bg-[#FDFBF7]/90 backdrop-blur-md border border-[#E5D9C8] text-xs text-[#4A3D34] shadow-sm">
+                  {activeItem.badge} · <strong className="text-[#1E1814]">{activeItem.shortName}</strong>
                 </div>
-                <div className="px-3.5 py-1.5 rounded-full bg-[#0d0907]/80 backdrop-blur-md border border-amber-500/20 text-xs font-bold text-[#fdf7f0]">
+                <div className="px-3.5 py-1.5 rounded-full bg-[#FDFBF7]/90 backdrop-blur-md border border-[#E5D9C8] text-xs font-bold text-[#C45B38] shadow-sm">
                   ₹{activeItem.price}
                 </div>
               </div>
 
               {/* Bottom progress selector dots */}
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2 bg-[#0d0907]/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-amber-500/20">
+                <div className="flex items-center gap-2 bg-[#FDFBF7]/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-[#E5D9C8] shadow-sm">
                   {MENU_ITEMS.map((item, idx) => (
                     <button
                       key={item.id}
@@ -234,8 +225,8 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
                       aria-label={`Focus ${item.name}`}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
                         idx === activeIndex
-                          ? 'w-7 bg-amber-400'
-                          : 'w-2 bg-amber-500/30 hover:bg-amber-400/60'
+                          ? 'w-7 bg-[#C45B38]'
+                          : 'w-2 bg-[#D3C5B4] hover:bg-[#9B8570]'
                       }`}
                     />
                   ))}
@@ -244,9 +235,9 @@ export function ScrollShowcase({ inspectTarget, onAddToCart }) {
                 <button
                   type="button"
                   onClick={() => onAddToCart(activeItem)}
-                  className="pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-[#150c07] font-bold text-xs shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all cursor-pointer"
+                  className="pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E1814] hover:bg-[#342922] text-[#FAF6F0] font-bold text-xs shadow-md transition-all cursor-pointer"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 text-[#E6B89C]" />
                   <span>Add {activeItem.shortName} · ₹{activeItem.price}</span>
                 </button>
               </div>

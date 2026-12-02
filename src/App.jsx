@@ -76,7 +76,7 @@ export default function App() {
   const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#0d0907] text-[#f7efe6] selection:bg-amber-500/30">
+    <div className="min-h-screen bg-[#FAF6F0] text-[#1E1814] selection:bg-[#C45B38]/20">
       <Navbar
         totalItems={totalItems}
         totalAmount={totalAmount}
@@ -117,16 +117,16 @@ export default function App() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#1d130e]/95 border border-amber-500/40 shadow-2xl backdrop-blur-md text-xs font-semibold text-[#fdf7f0]"
+            className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#1E1814] border border-[#3B2F28] shadow-xl text-xs font-semibold text-[#FAF6F0]"
           >
-            <span className="w-5 h-5 rounded-full bg-amber-500 text-[#140b06] flex items-center justify-center">
+            <span className="w-5 h-5 rounded-full bg-[#5A6B47] text-[#FAF6F0] flex items-center justify-center">
               <Check className="w-3.5 h-3.5" />
             </span>
             <span>{toast}</span>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="ml-1 text-amber-400 underline underline-offset-2 cursor-pointer"
+              className="ml-1 text-[#E6B89C] underline underline-offset-2 cursor-pointer"
             >
               View
             </button>

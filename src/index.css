@@ -8,22 +8,22 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #0d0907;
-    color: #f7efe6;
+    background-color: #FAF6F0;
+    color: #1E1814;
   }
 
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0d0907;
+    background: #F3ECE2;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3a271d;
+    background: #C9B9A6;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #d97706;
+    background: #9B8570;
   }
 }
 

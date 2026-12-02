@@ -1,89 +1,78 @@
 import { useEffect, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Sparkles } from '@react-three/drei';
+import { ContactShadows, Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { MENU_ITEMS } from '../../data/menuItems';
 import { FoodShaderPlane } from './FoodShaderPlane';
 
-function HeroOrbitScene({ scrollYRef, onSelectDish }) {
+function HeroPhotoGallery({ scrollYRef, onSelectDish }) {
   const clusterRef = useRef();
-  const ringRef = useRef();
   const scrollVelocityRef = useRef(0);
   const lastScroll = useRef(0);
 
+  // Chai, Wood-Fired Pizza, Samosa, Coffee
   const featured = [MENU_ITEMS[0], MENU_ITEMS[1], MENU_ITEMS[3], MENU_ITEMS[4]];
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     const t = state.clock.elapsedTime;
     const scrollY = scrollYRef.current;
     scrollVelocityRef.current = THREE.MathUtils.lerp(
       scrollVelocityRef.current,
-      (scrollY - lastScroll.current) * 0.04,
-      0.2
+      (scrollY - lastScroll.current) * 0.03,
+      0.18
     );
     lastScroll.current = scrollY;
 
     if (clusterRef.current) {
-      const targetRotY = state.pointer.x * 0.25 + scrollY * 0.0014;
-      const targetRotX = -state.pointer.y * 0.14 + Math.min(scrollY * 0.0005, 0.35);
+      const targetRotY = state.pointer.x * 0.16 + scrollY * 0.0009;
+      const targetRotX = -state.pointer.y * 0.1 + Math.min(scrollY * 0.0004, 0.25);
       clusterRef.current.rotation.y = THREE.MathUtils.lerp(clusterRef.current.rotation.y, targetRotY, 0.06);
       clusterRef.current.rotation.x = THREE.MathUtils.lerp(clusterRef.current.rotation.x, targetRotX, 0.06);
-      clusterRef.current.position.y = Math.sin(t * 0.8) * 0.08 - scrollY * 0.0015;
-    }
-
-    if (ringRef.current) {
-      ringRef.current.rotation.z += delta * 0.18;
-      ringRef.current.rotation.x = Math.PI / 2.6 + Math.sin(t * 0.5) * 0.08;
+      clusterRef.current.position.y = Math.sin(t * 0.8) * 0.05 - scrollY * 0.0012;
     }
   });
 
-  const positions = [
-    [-1.45, 0.55, 0.4],
-    [1.45, 0.35, 0.75],
-    [-1.15, -1.25, -0.35],
-    [1.35, -1.15, 0.1],
+  const layouts = [
+    { pos: [-1.32, 0.72, 0.35], rot: [0.03, 0.1, -0.03] },
+    { pos: [1.35, 0.56, 0.65], rot: [0.02, -0.12, 0.025] },
+    { pos: [-1.22, -1.18, -0.1], rot: [-0.02, 0.08, 0.02] },
+    { pos: [1.32, -1.06, 0.25], rot: [-0.03, -0.09, -0.02] },
   ];
 
   return (
     <>
-      <ambientLight intensity={0.75} color="#fff3e0" />
-      <pointLight position={[4, 5, 6]} intensity={2.4} color="#fbbf24" />
-      <pointLight position={[-5, -3, 4]} intensity={1.6} color="#ea580c" />
+      <ambientLight intensity={1.3} color="#FFFDF9" />
+      <directionalLight position={[4, 6, 5]} intensity={0.9} color="#FFF8EE" />
 
-      <Sparkles
-        count={65}
-        scale={[9, 6, 5]}
-        size={2.2}
-        speed={0.35}
-        opacity={0.55}
-        color="#fbbf24"
-      />
-
-      <group ref={clusterRef} position={[0, 0.1, 0]}>
-        {/* Brass orbital halo */}
-        <mesh ref={ringRef} position={[0, -0.1, -0.4]}>
-          <torusGeometry args={[2.55, 0.018, 16, 96]} />
-          <meshStandardMaterial color="#f59e0b" emissive="#d97706" emissiveIntensity={0.9} metalness={0.8} roughness={0.2} />
-        </mesh>
-
+      <group ref={clusterRef} position={[0, 0.12, 0]}>
         {featured.map((item, idx) => (
           <Float
             key={item.id}
-            speed={1.4 + idx * 0.22}
-            rotationIntensity={0.25}
-            floatIntensity={0.45}
-            position={positions[idx]}
+            speed={1.2 + idx * 0.18}
+            rotationIntensity={0.14}
+            floatIntensity={0.28}
+            position={layouts[idx].pos}
+            rotation={layouts[idx].rot}
           >
             <FoodShaderPlane
               item={item}
-              width={1.68}
-              height={2.1}
+              width={1.74}
+              height={2.15}
               scrollVelocityRef={scrollVelocityRef}
               onClick={onSelectDish}
             />
           </Float>
         ))}
       </group>
+
+      <ContactShadows
+        position={[0, -2.55, 0]}
+        opacity={0.22}
+        scale={9}
+        blur={2.4}
+        far={4}
+        color="#3D2E24"
+      />
     </>
   );
 }
@@ -106,7 +95,7 @@ export function HeroCanvas({ onSelectDish }) {
         camera={{ position: [0, 0, 6.2], fov: 44 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <HeroOrbitScene scrollYRef={scrollYRef} onSelectDish={onSelectDish} />
+        <HeroPhotoGallery scrollYRef={scrollYRef} onSelectDish={onSelectDish} />
       </Canvas>
     </div>
   );

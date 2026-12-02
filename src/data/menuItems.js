@@ -9,15 +9,14 @@ export const MENU_ITEMS = [
     calories: '110 kcal',
     badge: 'House Signature',
     tag: 'Spiced & Steaming',
-    accent: '#f59e0b',
-    secondaryAccent: '#d97706',
+    accent: '#C45B38',
+    secondaryAccent: '#5A6B47',
     tagline: 'Crushed green cardamom, fresh ginger & slow-simmered Assam CTC.',
     description:
       'Brewed in small brass kettles with hand-pounded green cardamom, crushed ginger root, cloves, and full-cream milk, poured piping hot into roasted clay kulhads.',
     notes: ['Assam CTC', 'Cardamom', 'Fresh Ginger', 'Clay Kulhad'],
     image:
       'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1000&q=85',
-    meshType: 'chai',
   },
   {
     id: 'pizza',
@@ -29,15 +28,14 @@ export const MENU_ITEMS = [
     calories: '680 kcal',
     badge: 'Chef’s Craft',
     tag: '48h Sourdough',
-    accent: '#ea580c',
-    secondaryAccent: '#f97316',
+    accent: '#B85435',
+    secondaryAccent: '#5A6B47',
     tagline: 'Blistered sourdough crust, San Marzano tomatoes & buffalo mozzarella.',
     description:
       'Naturally leavened 48-hour sourdough stretched by hand, topped with crushed San Marzano tomato passata, fresh fior di latte, torn sweet basil, and cold-pressed olive oil.',
     notes: ['48h Dough', 'Buffalo Mozzarella', 'Sweet Basil', 'Wood-Fired'],
     image:
       'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85',
-    meshType: 'pizza',
   },
   {
     id: 'chowmein',
@@ -49,15 +47,14 @@ export const MENU_ITEMS = [
     calories: '460 kcal',
     badge: 'Wok Hei Favorite',
     tag: 'High-Flame Wok',
-    accent: '#ef4444',
-    secondaryAccent: '#f59e0b',
+    accent: '#C45B38',
+    secondaryAccent: '#5A6B47',
     tagline: 'High-flame wok-tossed noodles with charred veggies & chili garlic oil.',
     description:
       'Springy wheat noodles flash-tossed in a seasoned carbon-steel wok with julienned bell peppers, crisp cabbage, scallions, dark soy glaze, and roasted red chili oil.',
     notes: ['Carbon Wok', 'Burnt Garlic', 'Crisp Peppers', 'Chili Oil'],
     image:
       'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=1000&q=85',
-    meshType: 'chowmein',
   },
   {
     id: 'samosa',
@@ -69,15 +66,14 @@ export const MENU_ITEMS = [
     calories: '260 kcal',
     badge: 'Evening Classic',
     tag: '2 Pcs + Chutneys',
-    accent: '#eab308',
-    secondaryAccent: '#ca8a04',
+    accent: '#B66E36',
+    secondaryAccent: '#5A6B47',
     tagline: 'Flaky ajwain-crusted golden pastry with spiced potato & roasted cumin.',
     description:
       'Hand-folded crisp pastry infused with carom seeds, filled with crushed coriander-spiced potatoes and sweet green peas. Served with mint-coriander & tangy tamarind chutneys.',
     notes: ['Ajwain Crust', 'Spiced Potato', 'Mint Chutney', 'Tamarind Glaze'],
     image:
       'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85',
-    meshType: 'samosa',
   },
   {
     id: 'coffee',
@@ -89,15 +85,14 @@ export const MENU_ITEMS = [
     calories: '140 kcal',
     badge: 'Single Estate',
     tag: '100% Arabica',
-    accent: '#d97706',
-    secondaryAccent: '#92400e',
+    accent: '#7A543E',
+    secondaryAccent: '#5A6B47',
     tagline: 'Double-shot Chikmagalur espresso crowned with silky micro-foam.',
     description:
       'Shade-grown Indian Arabica beans roasted medium-dark for notes of roasted hazelnut and dark cocoa, pulled fresh and folded into micro-textured steamed milk.',
     notes: ['Chikmagalur Roast', 'Double Espresso', 'Hazelnut Notes', 'Silky Foam'],
     image:
       'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85',
-    meshType: 'coffee',
   },
   {
     id: 'juices',
@@ -109,15 +104,14 @@ export const MENU_ITEMS = [
     calories: '95 kcal',
     badge: 'Zero Added Sugar',
     tag: 'Cold-Pressed Daily',
-    accent: '#fb923c',
-    secondaryAccent: '#facc15',
+    accent: '#5A6B47',
+    secondaryAccent: '#C45B38',
     tagline: 'Sun-ripened Valencia orange, passionfruit & lime with Himalayan salt.',
     description:
       'Slow-pressed every morning without heat or added sugar to preserve bright enzymes and natural sweetness. Finished with a pinch of pink salt and fresh mint.',
     notes: ['Valencia Orange', 'Passionfruit', 'No Added Sugar', 'Cold-Pressed'],
     image:
       'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=1000&q=85',
-    meshType: 'juices',
   },
 ];
 
